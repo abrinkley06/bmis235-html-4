@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segment Match-Up | Group Night Match-Up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 9.2l7.1-.6z"/></svg>
+      <span>Group Tickets<small>Study project for BMIS 235</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="matcher.html" aria-current="page">Segment Match-Up</a>
+      <a href="drill.html">Practice Drill</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Tool 1 &middot; Seeing</div>
+      <h1>Segment Match-Up</h1>
+      <p>Tell us about your group and see the five theme nights that fit it best.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <section class="block" aria-labelledby="form-h">
+      <div class="eyebrow">Step 1</div>
+      <h2 id="form-h">Tell us about your group</h2>
+      <form id="matchForm" class="card" novalidate>
+        <div class="form">
+          <div class="field">
+            <label for="segment">Group type</label>
+            <select id="segment" name="segment" required>
+              <option value="">Choose a group type</option>
+              <option value="schools">Schools</option>
+              <option value="churches">Churches</option>
+              <option value="youth">Youth sports</option>
+              <option value="nonprofits">Nonprofits</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="size">Group size</label>
+            <div class="sizeread"><strong id="sizeOut">40</strong><span>people</span></div>
+            <input id="size" name="size" type="range" min="10" max="250" step="5" value="40" aria-describedby="sizeHint">
+            <p class="hint" id="sizeHint">Drag to match your group. Size changes the seating tip, not the ranking.</p>
+          </div>
+
+          <div class="field">
+            <label for="age">Who is coming?</label>
+            <select id="age" name="age">
+              <option value="kids">Mostly kids under 12</option>
+              <option value="teens">Mostly teens</option>
+              <option value="adults">Mostly adults</option>
+              <option value="mixed" selected>Mixed ages or families</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="goal">Main goal</label>
+            <select id="goal" name="goal">
+              <option value="reward">Reward or celebrate</option>
+              <option value="bond">Team or community bonding</option>
+              <option value="cause">Support a cause or community</option>
+              <option value="fundraise">Fundraise</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="season">When would you like to go?</label>
+            <select id="season" name="season">
+              <option value="any" selected>Flexible, any month</option>
+              <option value="spring">Spring (Apr to May)</option>
+              <option value="summer">Summer (Jun to Aug)</option>
+              <option value="fall">Fall (September)</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn" type="submit">Find my top 5 nights</button>
+            <button class="btn ghost" type="reset" id="resetBtn">Start over</button>
+            <p class="error" id="formError" role="alert" hidden>Please choose a group type first.</p>
+          </div>
+        </div>
+
+        <div class="weights">
+          <p><strong>How the score works.</strong> Each night can earn up to 21 points. Group type counts the most.</p>
+          <div class="wbar" aria-hidden="true">
+            <div class="c-type" style="width:57.1%">12</div>
+            <div class="c-age" style="width:14.3%">3</div>
+            <div class="c-goal" style="width:14.3%">3</div>
+            <div class="c-timing" style="width:14.3%">3</div>
+          </div>
+          <div class="wlegend">
+            <span><i class="c-type"></i>Group type (12)</span>
+            <span><i class="c-age"></i>Age (3)</span>
+            <span><i class="c-goal"></i>Goal (3)</span>
+            <span><i class="c-timing"></i>Timing (3)</span>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="block" id="results" aria-labelledby="res-h" hidden>
+      <div class="eyebrow">Step 2</div>
+      <h2 id="res-h">Your top 5 theme nights</h2>
+      <p id="summary" style="margin:-8px 0 20px;font-size:18px"></p>
+      <ol class="results" id="resultList"></ol>
+      <p style="margin:24px 0 0;font-size:15px;color:var(--muted)">Ratings and dates are estimates made for this class project. Confirm the real schedule and group options with a Group Sales representative.</p>
+      <p style="margin:20px 0 0"><a class="btn ghost" href="drill.html">Practice what you learned</a></p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>A class project for BMIS 235. Not an official Houston Astros or MLB page.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="matcher.js"></script>
+</body>
+</html>

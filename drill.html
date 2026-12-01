@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice Drill | Group Night Match-Up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 9.2l7.1-.6z"/></svg>
+      <span>Group Tickets<small>Study project for BMIS 235</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="matcher.html">Segment Match-Up</a>
+      <a href="drill.html" aria-current="page">Practice Drill</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Tool 2 &middot; Story + Practice</div>
+      <h1>Practice drill</h1>
+      <p>Read the group's story, pick the best theme night, then see how every option scored.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="block" aria-labelledby="drill-h">
+      <div class="eyebrow" id="stepLabel">Question 1</div>
+      <h2 id="drill-h">Which night fits best?</h2>
+
+      <div class="card" id="drill">
+        <div class="progress">
+          <span id="progText">1 of 6</span>
+          <div class="dots" id="dots" aria-hidden="true"></div>
+        </div>
+
+        <div id="quiz">
+          <p class="story" id="story"></p>
+          <ul class="profile" id="profile"></ul>
+          <form id="qForm">
+            <fieldset class="options" id="options">
+              <legend>Choose one theme night</legend>
+            </fieldset>
+            <button class="btn" type="submit" id="checkBtn">Check my answer</button>
+            <p class="error" id="pickErr" role="alert" hidden>Pick one of the nights first.</p>
+          </form>
+          <div class="feedback" id="feedback" hidden aria-live="polite"></div>
+          <p style="margin:18px 0 0"><button class="btn" type="button" id="nextBtn" hidden>Next question</button></p>
+        </div>
+
+        <div id="done" hidden>
+          <div class="eyebrow">Your score</div>
+          <div class="score-big" id="finalScore"></div>
+          <p id="finalMsg" style="font-size:19px;margin:8px 0 20px"></p>
+          <button class="btn" type="button" id="retryBtn">Try again</button>
+          <a class="btn ghost" href="matcher.html" style="margin-left:8px">Back to the match-up</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>A class project for BMIS 235. Not an official Houston Astros or MLB page.</p>
+    <p>Group stories are made up for practice. Ratings are estimates, not official Astros data.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="drill.js"></script>
+</body>
+</html>
